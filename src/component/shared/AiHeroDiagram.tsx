@@ -1,10 +1,13 @@
 type AiHeroDiagramProps = {
   /** `light` for light heroes; `dark` for home hero; `brand` for nav teal accent */
   theme?: 'light' | 'dark' | 'brand';
+  /** Unique prefix so multiple diagrams on one page do not collide SVG ids */
+  idPrefix?: string;
 };
 
-export default function AiHeroDiagram({ theme = 'light' }: AiHeroDiagramProps) {
-  const id = theme === 'dark' ? 'home' : theme === 'brand' ? 'brand' : 'about';
+export default function AiHeroDiagram({ theme = 'light', idPrefix }: AiHeroDiagramProps) {
+  const id =
+    idPrefix ?? (theme === 'dark' ? 'home' : theme === 'brand' ? 'brand' : 'about');
   const isDark = theme === 'dark';
   const isBrand = theme === 'brand';
 

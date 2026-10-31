@@ -218,7 +218,7 @@ export const PARENT_AGENTS: Record<ParentAgentId, ParentAgentDef> = {
         name: '/portfolio',
         keywords: ['portfolio', 'experience', 'certification', 'work', 'resume', 'cv', 'background', 'live project'],
         response:
-          'The /portfolio page covers Dr. SK’s experience, education, certifications, live projects, and official links.',
+          'The /portfolio page covers Dr. SK’s experience, education, certifications, live projects, and Stay Connected links (LinkedIn, Medium, and Amazon author pages).',
         ctas: [{ text: 'Open /portfolio', url: LINKS.portfolio }],
       },
       {
