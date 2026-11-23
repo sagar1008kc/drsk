@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Gugi, Inter, Playfair_Display, Rubik_80s_Fade } from 'next/font/google';
 import Link from 'next/link';
-import Script from 'next/script';
 import './globals.css';
 import BotpressWebchat from '@/component/BotpressWebchat';
 import HandbookSubscribeCTA from '@/component/HandbookSubscribeCTA';
@@ -202,16 +201,14 @@ export default function RootLayout({
         </footer>
 
         <BotpressWebchat />
-        <Script
+        <script
           id="schema-person"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <Script
+        <script
           id="schema-website"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </body>

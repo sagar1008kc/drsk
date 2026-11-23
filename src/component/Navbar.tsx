@@ -9,6 +9,7 @@ const PRIMARY_NAV = [
   { href: '/home', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/resources', label: 'Resources' },
+  { href: '/books', label: 'Books' },
   { href: '/about', label: 'About' },
   { href: '/portfolio', label: 'Portfolio' },
 ] as const;

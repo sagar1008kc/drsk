@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import BooksCatalog from '@/component/books/BooksCatalog';
+import FdeBookHero from '@/component/books/FdeBookHero';
 import { createPageMetadata } from '@/lib/site-url';
 
 export const metadata: Metadata = createPageMetadata({
@@ -10,11 +11,12 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function BooksPage() {
   return (
-    <main className="min-h-screen bg-white py-14 text-zinc-900">
-      <div className="mx-auto max-w-6xl px-4">
-        <h1 className="text-center text-3xl font-bold tracking-tight md:text-4xl">Books</h1>
+    <main className="min-h-screen bg-white text-zinc-900">
+      <FdeBookHero />
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">More books</h2>
         <BooksCatalog />
-      </div>
+      </section>
     </main>
   );
 }

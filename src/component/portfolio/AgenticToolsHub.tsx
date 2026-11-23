@@ -83,16 +83,16 @@ function DefinitionSection() {
           </h3>
           <div className="relative z-10 space-y-4 font-mono text-sm">
             <div className="rounded-lg border border-slate-800 bg-slate-950 p-4">
-              <span className="text-purple-400">"name"</span>: <span className="text-green-400">"get_weather"</span>
+              <span className="text-purple-400">&quot;name&quot;</span>: <span className="text-green-400">&quot;get_weather&quot;</span>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-950 p-4">
-              <span className="text-purple-400">"description"</span>: <span className="text-green-400">"Fetch current weather for a city."</span>
+              <span className="text-purple-400">&quot;description&quot;</span>: <span className="text-green-400">&quot;Fetch current weather for a city.&quot;</span>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-950 p-4">
-              <span className="text-purple-400">"parameters"</span>: {'{'}
+              <span className="text-purple-400">&quot;parameters&quot;</span>: {'{'}
               <div className="mt-2 space-y-2 border-l border-slate-700 pl-4">
-                <div><span className="text-purple-400">"location"</span>: {'{'} type: "string" {'}'}</div>
-                <div><span className="text-purple-400">"unit"</span>: {'{'} enum: ["celsius", "fahrenheit"] {'}'}</div>
+                <div><span className="text-purple-400">&quot;location&quot;</span>: {'{'} type: &quot;string&quot; {'}'}</div>
+                <div><span className="text-purple-400">&quot;unit&quot;</span>: {'{'} enum: [&quot;celsius&quot;, &quot;fahrenheit&quot;] {'}'}</div>
               </div>
               {'}'}
             </div>

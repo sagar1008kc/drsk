@@ -262,7 +262,7 @@ function AgentIdGenerator({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
       <div className="w-full max-w-md overflow-hidden rounded border border-purple-500/40 bg-[#0a0f12] font-mono shadow-[0_0_30px_rgba(168,85,247,0.15)]">
         <div className="flex items-center justify-between border-b border-purple-500/40 bg-purple-900/20 px-4 py-2 text-sm text-purple-400">
-          <span>// IDENTITY_EXTRACTION_PROTOCOLS</span>
+          <span>{'// IDENTITY_EXTRACTION_PROTOCOLS'}</span>
           <button type="button" onClick={onClose} className="transition hover:text-white">[X]</button>
         </div>
         <div className="p-6">
@@ -334,7 +334,7 @@ function BountyGenerator({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
       <div className="w-full max-w-md overflow-hidden rounded border border-amber-500/40 bg-[#120a0a] font-mono shadow-[0_0_30px_rgba(245,158,11,0.15)]">
         <div className="flex items-center justify-between border-b border-amber-500/40 bg-amber-900/20 px-4 py-2 text-sm text-amber-400">
-          <span>// BOUNTY_BOARD_UPLINK</span>
+          <span>{'// BOUNTY_BOARD_UPLINK'}</span>
           <button type="button" onClick={onClose} className="transition hover:text-white">[X]</button>
         </div>
         <div className="p-6">

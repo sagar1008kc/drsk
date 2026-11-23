@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Minus, Plus } from 'lucide-react';
 import { FEATURED_BOOKS, type FeaturedBook } from '@/lib/featured-books';
 import BookStageBackground, { bookStageTone } from '@/component/books/BookStageBackground';
@@ -95,13 +96,9 @@ function BookCover({
   featured?: boolean;
   priority?: boolean;
 }) {
-  return (
-    <a
-      href={book.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="relative isolate block aspect-[3/4] w-full overflow-hidden rounded-2xl"
-    >
+  const className = 'relative isolate block aspect-[3/4] w-full overflow-hidden rounded-2xl';
+  const content = (
+    <>
       <BookStageBackground tone={bookStageTone(book.accent)} />
       <Image
         src={book.image}
@@ -111,6 +108,20 @@ function BookCover({
         sizes={featured ? '(max-width: 1024px) 90vw, 380px' : '(max-width: 1024px) 50vw, 360px'}
         priority={priority}
       />
+    </>
+  );
+
+  if (book.detailHref) {
+    return (
+      <Link href={book.detailHref} className={className} aria-label={`Explore ${book.title}`}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={book.href} target="_blank" rel="noopener noreferrer" className={className}>
+      {content}
     </a>
   );
 }
@@ -154,56 +165,6 @@ function ExpandActions({
   );
 }
 
-function FeaturedFdeBook({ book }: { book: FeaturedBook }) {
-  const [open, setOpen] = useState(false);
-  const heading = book.title;
-
-  return (
-    <article className="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
-      <div className="grid items-start gap-0 lg:grid-cols-[minmax(17rem,22rem)_1fr]">
-        <div className="p-4 sm:p-5">
-          <BookCover book={book} featured priority />
-        </div>
-        <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-          <span className="inline-flex w-fit items-center rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-teal-800">
-            New release
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">{heading}</h2>
-          {book.tagline ? (
-            <p className="mt-4 text-lg font-semibold leading-snug text-zinc-800 sm:text-xl">
-              {book.tagline}
-            </p>
-          ) : null}
-          <p className="mt-3 text-base leading-relaxed text-zinc-600 sm:text-lg">{book.body}</p>
-          {open ? <BookDetails book={book} heading={heading} hideIntro /> : null}
-          <div className="mt-auto pt-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setOpen((value) => !value)}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-teal-300 bg-teal-50 text-teal-800 transition hover:bg-teal-100"
-                aria-expanded={open}
-                aria-label={open ? 'Hide more details' : 'Show more details'}
-              >
-                {open ? <Minus className="h-5 w-5" aria-hidden /> : <Plus className="h-5 w-5" aria-hidden />}
-              </button>
-              <span className="text-sm font-semibold text-zinc-500">{open ? 'Less' : 'More'}</span>
-              <a
-                href={book.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#0d9488] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
-              >
-                {book.cta}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function HorizontalBookCard({ book }: { book: FeaturedBook }) {
   const [open, setOpen] = useState(false);
   const heading = book.shortTitle;
@@ -236,17 +197,13 @@ function HorizontalBookCard({ book }: { book: FeaturedBook }) {
 }
 
 export default function BooksCatalog() {
-  const fdeBook = FEATURED_BOOKS.find((book) => book.id === 'fde') ?? FEATURED_BOOKS[0];
-  const otherBooks = FEATURED_BOOKS.filter((book) => book.id !== fdeBook.id);
+  const otherBooks = FEATURED_BOOKS.filter((book) => book.id !== 'fde');
 
   return (
-    <div className="mt-10 space-y-8">
-      <FeaturedFdeBook book={fdeBook} />
-      <div className="grid gap-6 md:grid-cols-2">
-        {otherBooks.map((book) => (
-          <HorizontalBookCard key={book.id} book={book} />
-        ))}
-      </div>
+    <div className="mt-10 grid gap-6 md:grid-cols-2">
+      {otherBooks.map((book) => (
+        <HorizontalBookCard key={book.id} book={book} />
+      ))}
     </div>
   );
 }

@@ -1,13 +1,14 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FDE_BOOK } from '@/lib/featured-books';
 
 const HIGHLIGHT_TOPICS = FDE_BOOK.topics?.slice(0, 8) ?? [];
 
-export default function PortfolioFdeBookSection() {
+export default function FdeBookHero() {
   return (
     <section
       id="fde-book"
@@ -116,15 +117,25 @@ export default function PortfolioFdeBookSection() {
             {FDE_BOOK.audience}
           </p>
 
-          <a
-            href={FDE_BOOK.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#0d9488] px-7 py-3 text-sm font-bold text-white shadow-[0_0_32px_rgba(13,148,136,0.45)] transition hover:bg-teal-600"
-          >
-            {FDE_BOOK.cta}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-          </a>
+          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <a
+              href={FDE_BOOK.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#0d9488] px-7 py-3 text-sm font-bold text-white shadow-[0_0_32px_rgba(13,148,136,0.45)] transition hover:bg-teal-600"
+            >
+              {FDE_BOOK.cta}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </a>
+            {FDE_BOOK.detailHref ? (
+              <Link
+                href={FDE_BOOK.detailHref}
+                className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-zinc-200 transition hover:border-teal-400/50 hover:text-white"
+              >
+                Explore the book
+              </Link>
+            ) : null}
+          </div>
         </motion.div>
       </div>
     </section>

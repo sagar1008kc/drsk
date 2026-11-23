@@ -13,6 +13,8 @@ export type FeaturedBook = {
   tagline?: string;
   body: string;
   href: string;
+  /** Internal landing page for the book, if one exists */
+  detailHref?: string;
   cta: string;
   ctas?: FeaturedBookCta[];
   accent: 'indigo' | 'amber' | 'teal';
@@ -31,6 +33,7 @@ export type FeaturedBook = {
 };
 
 export const FDE_BOOK_HREF = 'https://a.co/d/0hiUzFUc';
+export const FDE_BOOK_PAGE = '/books/ai-forward-deployed-engineering';
 
 export const FEATURED_BOOKS: FeaturedBook[] = [
   {
@@ -42,6 +45,7 @@ export const FEATURED_BOOKS: FeaturedBook[] = [
     tagline: 'Build AI systems that work beyond the prototype.',
     body: 'A practical guide to designing, deploying, and operating production-ready AI systems — agents, RAG, MCP, A2A, and the full system-design lifecycle.',
     href: FDE_BOOK_HREF,
+    detailHref: FDE_BOOK_PAGE,
     cta: 'Read now',
     accent: 'teal',
     transparentImage: true,

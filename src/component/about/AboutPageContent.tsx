@@ -10,7 +10,6 @@ import LearnAdaptLeadSection from '@/component/portfolio/LearnAdaptLeadSection';
 import PortfolioCredentialsSection, {
   PortfolioStayConnectedSection,
 } from '@/component/portfolio/PortfolioCredentialsSection';
-import PortfolioFdeBookSection from '@/component/portfolio/PortfolioFdeBookSection';
 import PortfolioFdeStackSection from '@/component/portfolio/PortfolioFdeStackSection';
 import PortfolioLiveProjectsSection from '@/component/portfolio/PortfolioLiveProjectsSection';
 import { FEATURED_BOOKS } from '@/lib/featured-books';
@@ -60,7 +59,6 @@ export default function AboutPageContent() {
   return (
     <main className={`min-h-screen ${aboutBg}`}>
       <HashScrollOnLoad />
-      <PortfolioFdeBookSection />
       <AboutHeroSection />
       <PortfolioFdeStackSection />
       <PortfolioLiveProjectsSection />

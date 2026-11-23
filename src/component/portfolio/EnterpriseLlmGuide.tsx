@@ -9,7 +9,6 @@ import {
   BrainCircuit,
   CheckCircle2,
   Cpu,
-  Database,
   Gauge,
   Layers,
   Lock,

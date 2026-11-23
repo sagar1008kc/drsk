@@ -817,7 +817,7 @@ export default function EnterpriseRagPipelinePage() {
   const [llmResponse, setLlmResponse] = useState('');
   const stageDetail = STAGE_DETAILS[activeStage];
 
-  const simulatePipeline = useCallback(async (query: string) => {
+  const simulatePipeline = useCallback(async () => {
     setResponse(null);
     setProcessedStages([]);
     setLlmResponse('');
