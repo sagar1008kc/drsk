@@ -62,7 +62,7 @@ const Jobs = ({ jobs, large }: { jobs: typeof JOBS; large?: boolean }) => (
 export default function PortfolioPage() {
   const quiet = 'inline-flex min-h-12 items-center gap-1.5 text-[0.9375rem] font-medium underline underline-offset-8 decoration-white/50 hover:text-amber hover:decoration-amber';
   return (
-    <Shell tone="night">
+    <Shell page="portfolio">
       <div className="prints">
         <section className="page grid items-end gap-x-10 lg:grid-cols-[1.15fr_1fr]">
           <div className="pb-8 pt-4 sm:pt-8 lg:pb-14 lg:pt-10">

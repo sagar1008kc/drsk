@@ -4,14 +4,14 @@ Website of SK Creation, an independent software studio: [skcreation.org](https:/
 
 | Page | What it is |
 |---|---|
-| `/` | Logo, way to the portfolio, and four books on a table to swipe through, each with its link to Amazon |
+| `/` | Logo, way to the portfolio, and four books, each with its link to Amazon |
 | `/portfolio` | Dr. SK: experience, projects, skills, education, certifications, and the contact form with its privacy note. Each section opens and closes and has its own link (`/portfolio#experience`). All but the form are printed |
 
 Old addresses redirect to these pages, see `next.config.js`.
 
 ## Change the content
 
-- Books, with hook and reason to read: `BOOKS` in `src/lib/portfolio.ts`
+- Books, each with its hook: `BOOKS` in `src/lib/portfolio.ts`
 - Portfolio: `src/lib/portfolio.ts`, its products: `src/lib/products.ts`
 - Social and email links: `src/lib/links.ts`
 - Colors and font: `tailwind.config.ts`

@@ -55,8 +55,8 @@ export const CERTIFICATES: { name: string; by: string; image: string; href?: str
 ];
 
 export const BOOKS = [
-  { title: 'AI Forward Deployed Engineering', hook: 'The demo works. Now make it work for a real customer.', why: 'From unclear customer needs to a system that runs in production.', image: '/covers/ai-forward-deployed-engineering.webp', spine: '#c9dde1', onSpine: '#12151b', href: 'https://www.amazon.com/dp/B0HFDRCFGW' },
-  { title: 'Load-Bearing AI Agents', hook: 'Agents are easy to demo. Hard to trust in production.', why: 'The limits, evals and monitoring that let an agent carry real work.', image: '/covers/load-bearing-ai-agents.webp', spine: '#04070f', onSpine: '#ffffff', href: 'https://www.amazon.com/dp/B0HX4MN6CJ' },
-  { title: 'The AI-Powered Software Engineer', hook: 'AI writes the code. You still own it.', why: 'Move faster with AI and stay in control of your code.', image: '/covers/ai-powered-software-engineer.webp', spine: '#e4e7ec', onSpine: '#12151b', href: 'https://www.amazon.com/dp/B0F5NSJJBH' },
-  { title: 'Cybersecurity Interview Handbook', hook: 'Know your answer before they ask.', why: '200+ questions and 23 STAR answers on cloud and AI security.', image: '/covers/cybersecurity-interview-handbook.webp', spine: '#0f1a2e', onSpine: '#ffffff', href: 'https://www.amazon.com/dp/B0F4NS4LK6' },
+  { title: 'AI Forward Deployed Engineering', hook: 'The demo works. Now make it work for a real customer.', image: '/covers/ai-forward-deployed-engineering.webp', spine: '#c9dde1', onSpine: '#12151b', href: 'https://www.amazon.com/dp/B0HFDRCFGW' },
+  { title: 'Load-Bearing AI Agents', hook: 'Agents are easy to demo. Hard to trust in production.', image: '/covers/load-bearing-ai-agents.webp', spine: '#04070f', onSpine: '#ffffff', href: 'https://www.amazon.com/dp/B0HX4MN6CJ' },
+  { title: 'The AI-Powered Software Engineer', hook: 'AI writes the code. You still own it.', image: '/covers/ai-powered-software-engineer.webp', spine: '#e4e7ec', onSpine: '#12151b', href: 'https://www.amazon.com/dp/B0F5NSJJBH' },
+  { title: 'Cybersecurity Interview Handbook', hook: 'Know your answer before they ask.', image: '/covers/cybersecurity-interview-handbook.webp', spine: '#0f1a2e', onSpine: '#ffffff', href: 'https://www.amazon.com/dp/B0F4NS4LK6' },
 ];
