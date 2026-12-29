@@ -4,7 +4,7 @@ Website of SK Creation, books and portfolio of Dr. SK: [skcreation.org](https://
 
 | Page | What it is |
 |---|---|
-| `/` | Motto and four books, each with its link to Amazon |
+| `/` | Motto and four books, each with its link to Amazon, and a link to the book site |
 | `/portfolio` | Dr. SK: experience, projects, skills, education, certifications, and the contact form with its privacy note. Each section opens and closes and has its own link (`/portfolio#experience`). All but the form are printed |
 
 Old addresses redirect to these pages, see `next.config.js`.
