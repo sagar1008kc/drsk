@@ -5,7 +5,7 @@ import {
 } from '@/lib/emails/template';
 
 /** Public site URLs for customer-facing transactional emails */
-const CUSTOMER_SERVICES_URL = 'https://www.skcreation.org/services';
+const CUSTOMER_SITE_URL = 'https://www.skcreation.org';
 const CUSTOMER_CONTACT_URL = 'https://www.skcreation.org/contact';
 
 export type ContactEmailInput = {
@@ -80,8 +80,8 @@ export function buildWebsiteQuoteCustomerConfirmationEmail(input: {
 
   const linksSection = `
       <p style="margin:0 0 14px 0;color:#111827;font-size:14px;line-height:22px;">
-        <strong>Browse our services:</strong><br />
-        <a href="${CUSTOMER_SERVICES_URL}" style="color:#2563eb;text-decoration:none;">${escapeHtml(CUSTOMER_SERVICES_URL)}</a>
+        <strong>Our website:</strong><br />
+        <a href="${CUSTOMER_SITE_URL}" style="color:#2563eb;text-decoration:none;">${escapeHtml(CUSTOMER_SITE_URL)}</a>
       </p>
       <p style="margin:0;color:#111827;font-size:14px;line-height:22px;">
         <strong>Contact us:</strong><br />

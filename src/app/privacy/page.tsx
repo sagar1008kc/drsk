@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { LegalProse } from '@/component/LegalProse';
+import LegalPage from '@/component/LegalPage';
 import { createPageMetadata } from '@/lib/site-url';
 
 export const metadata: Metadata = createPageMetadata({
@@ -11,24 +10,10 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#F8F7FF] px-5 pb-20 pt-0 text-zinc-900 sm:px-8">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          <Link href="/home" className="text-violet-700 hover:text-violet-600">
-            Home
-          </Link>
-          <span className="mx-2 text-zinc-600">/</span>
-          Legal
-        </p>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
-          Privacy Policy
-        </h1>
-        <p className="mt-2 text-sm text-zinc-500">
-          Last updated: April 10, 2026. This policy describes how we collect, use,
-          and share information when you use this website or our services.
-        </p>
-
-        <LegalProse>
+    <LegalPage
+      title={<>Privacy Policy</>}
+      updated={<>Last updated: April 10, 2026. This policy describes how we collect, use, and share information when you use this website or our services.</>}
+    >
           <h2>1. Who we are</h2>
           <p>
             This site (<strong>skcreation.org</strong>) is operated by Dr. SK in connection with
@@ -119,12 +104,10 @@ export default function PrivacyPage() {
             changes may be highlighted on the site or by email where appropriate.
           </p>
 
-          <p className="text-sm text-zinc-500">
+          <p>
             For specific privacy requests, email us with “Privacy request” in the
             subject line.
           </p>
-        </LegalProse>
-      </div>
-    </main>
+    </LegalPage>
   );
 }

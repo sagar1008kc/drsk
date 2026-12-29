@@ -1,0 +1,42 @@
+'use client';
+
+import { type ReactNode, useEffect, useRef } from 'react';
+
+/** Opens the section named in the address, keeps the address up to date, and opens everything for printing. The sections themselves work without it. */
+export default function Sections({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const all = () => [...(root.current?.querySelectorAll('details') ?? [])];
+    const fromAddress = () => {
+      const target = all().find((d) => d.id && `#${d.id}` === window.location.hash);
+      if (target) { target.open = true; target.scrollIntoView(); }
+    };
+    let opened: HTMLDetailsElement | undefined;
+    const before = () => { opened = all().find((d) => d.open); for (const d of all()) { d.removeAttribute('name'); d.open = true; } };
+    const after = () => { for (const d of all()) { d.open = d === opened; d.setAttribute('name', 'portfolio'); } };
+    fromAddress();
+    window.addEventListener('hashchange', fromAddress);
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('hashchange', fromAddress);
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+  /** Another section may close above this one, so its start is brought back into view. */
+  const click = (e: React.MouseEvent) => {
+    const details = (e.target as HTMLElement).closest('summary')?.parentElement as HTMLDetailsElement | null;
+    if (!details) return;
+    const opens = !details.open;
+    window.history.replaceState(null, '', opens ? `#${details.id}` : window.location.pathname);
+    const end = Date.now() + 420;
+    const follow = () => {
+      const top = details.getBoundingClientRect().top;
+      if (opens ? Math.abs(top) > 1 : top < 0) window.scrollBy({ top, behavior: 'instant' });
+      if (Date.now() < end) requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
+  };
+  return <div ref={root} onClick={click}>{children}</div>;
+}

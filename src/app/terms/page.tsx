@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LegalProse } from '@/component/LegalProse';
+import LegalPage from '@/component/LegalPage';
 import { createPageMetadata } from '@/lib/site-url';
 
 export const metadata: Metadata = createPageMetadata({
@@ -11,28 +11,10 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#F8F7FF] px-5 pb-20 pt-0 text-zinc-900 sm:px-8">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          <Link href="/home" className="text-violet-700 hover:text-violet-600">
-            Home
-          </Link>
-          <span className="mx-2 text-zinc-600">/</span>
-          Legal
-        </p>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
-          Terms of Service
-        </h1>
-        <p className="mt-2 text-sm text-zinc-500">
-          Last updated: April 10, 2026. These terms govern use of this website and
-          paid or complimentary services offered by Dr. SK (“we,” “us”). By booking
-          a session, requesting a quote, or using the site, you agree to these terms.
-        </p>
-        <p className="mt-2 text-sm text-zinc-500">
-          skcreation.org is part of <strong>SMIND BUSINESS LLC</strong>.
-        </p>
-
-        <LegalProse>
+    <LegalPage
+      title={<>Terms of Service</>}
+      updated={<>Last updated: April 10, 2026. These terms govern use of this website and paid or complimentary services offered by Dr. SK (“we,” “us”). By booking a session, requesting a quote, or using the site, you agree to these terms. skcreation.org is part of <strong>SMIND BUSINESS LLC</strong>.</>}
+    >
           <h2>1. Services</h2>
           <p>
             We provide virtual sessions (including career, branding, and educational
@@ -142,13 +124,11 @@ export default function TermsPage() {
             shown on this site).
           </p>
 
-          <p className="text-sm text-zinc-500">
+          <p>
             This page is provided for clarity and risk reduction; it is not
             individualized legal advice. Consult a qualified attorney for your
             situation.
           </p>
-        </LegalProse>
-      </div>
-    </main>
+    </LegalPage>
   );
 }
