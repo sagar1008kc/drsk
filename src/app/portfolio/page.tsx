@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import PrintButton from '@/component/PrintButton';
 import Sections from '@/component/Sections';
-import { AMAZON, EMAIL, GITHUB, LINKEDIN, MEDIUM } from '@/lib/links';
-import { BOOKS, CERTIFICATES, CODE, DEGREES, EARLIER, EARLIER_NOTE, JOBS, PERSON, SKILLS } from '@/lib/portfolio';
+import { EMAIL, GITHUB, LINKEDIN, MEDIUM } from '@/lib/links';
+import { BOOKS, CERTIFICATES, CODE, DEGREES, EARLIER, EARLIER_NOTE, JOBS, PERSON, SKILLS, WELLNESS_BOOK } from '@/lib/portfolio';
 import { PRODUCTS } from '@/lib/products';
 import { createPageMetadata } from '@/lib/site-url';
 
@@ -147,18 +147,18 @@ export default function PortfolioPage() {
           </ul>
         </Section>
 
-        <Section id="books" title="Books" line="AI engineering, careers and a calmer mind" look="open:bg-field open:text-white">
-          <ul className="grid gap-10 md:grid-cols-3">
+        <Section id="books" title="Books" line="Four books on AI engineering and security" look="open:bg-field open:text-white">
+          <ul className="grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
             {BOOKS.map((b) => (
               <li key={b.title}>
-                <a href={b.href} {...out} className="group/book flex gap-5 md:flex-col">
-                  <span className="relative block h-44 w-28 shrink-0 md:h-80 md:w-full"><Image src={b.image} alt="" fill sizes="(min-width: 768px) 20rem, 8rem" className="object-contain transition-transform group-hover/book:-translate-y-1.5 md:object-left motion-reduce:transition-none" /></span>
-                  <span className="self-center md:self-auto"><h3 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl">{b.title}</h3><span className="mt-2 block text-base leading-relaxed text-white/90 sm:text-lg">{b.what}</span><span className="mt-2 inline-flex items-center gap-1 font-semibold underline underline-offset-4">On Amazon<ArrowUpRight className="h-4 w-4" aria-hidden /></span></span>
+                <a href={b.href} {...out} className="group/book flex gap-5 lg:flex-col">
+                  <span className="relative block aspect-[5/8] w-28 shrink-0 self-start overflow-hidden rounded-r-md shadow-[0_1rem_2rem_rgba(0,0,0,0.3)] transition-transform group-hover/book:-translate-y-1.5 motion-reduce:transition-none sm:w-36 lg:w-full"><Image src={b.image} alt="" fill sizes="(min-width: 1024px) 20rem, 9rem" className="object-cover" /></span>
+                  <span className="self-center lg:mt-1 lg:self-auto"><h3 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl">{b.title}</h3><span className="mt-2 block text-base leading-relaxed text-white/90 sm:text-lg">{b.what}</span><span className="mt-2 inline-flex items-center gap-1 font-semibold underline underline-offset-4">On Amazon<ArrowUpRight className="h-4 w-4" aria-hidden /></span></span>
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-12 text-lg">More books: <a href={AMAZON[0]} {...out} className="font-semibold underline underline-offset-4">Dr. SK</a> and <a href={AMAZON[1]} {...out} className="font-semibold underline underline-offset-4">Sagar Khatri</a> on Amazon.</p>
+          <p className="mt-12 text-lg">Also by Dr. SK: <a href={WELLNESS_BOOK.href} {...out} className="font-semibold underline underline-offset-4">{WELLNESS_BOOK.title}</a>, on inner peace and relationships.</p>
         </Section>
       </Sections>
     </>

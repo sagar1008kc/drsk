@@ -56,7 +56,9 @@ export const CERTIFICATES: { name: string; by: string; image: string; href?: str
 ];
 
 export const BOOKS = [
-  { title: 'AI Forward Deployed Engineering', what: 'How to design, deploy and run AI systems beyond the prototype.', image: '/fde-book.png', href: 'https://a.co/d/0hiUzFUc' },
-  { title: 'The AI-Powered Software Engineer', what: 'What changes for engineers, and which skills matter now.', image: '/aibook.png', href: 'https://www.amazon.com/author/sagar2025' },
-  { title: 'Emotional Balance', what: 'Less stress and clearer days in fast-changing times.', image: '/eb.png', href: 'https://a.co/d/04XV6CYh' },
+  { title: 'AI Forward Deployed Engineering', what: 'From unclear customer needs to an AI system that runs in production.', image: '/covers/ai-forward-deployed-engineering.webp', href: 'https://www.amazon.com/dp/B0HFDRCFGW' },
+  { title: 'Load-Bearing AI Agents', what: 'The limits, evals and monitoring that make agents dependable.', image: '/covers/load-bearing-ai-agents.webp', href: 'https://www.amazon.com/dp/B0HX4MN6CJ' },
+  { title: 'The AI-Powered Software Engineer', what: 'Work faster with AI, and stay in charge of quality and decisions.', image: '/covers/ai-powered-software-engineer.webp', href: 'https://www.amazon.com/dp/B0F5NSJJBH' },
+  { title: 'Cybersecurity Interview Handbook', what: 'Security basics, cloud, detection and AI defenses, explained for interviews.', image: '/covers/cybersecurity-interview-handbook.webp', href: 'https://www.amazon.com/dp/B0F4NS4LK6' },
 ];
+export const WELLNESS_BOOK = { title: 'Emotional Balance', href: 'https://a.co/d/04XV6CYh' };
