@@ -13,9 +13,9 @@ export const metadata = {
 /** The logo, the way to the portfolio, and four books. */
 export default function HomePage() {
   return (
-    <Shell tone="silver" header={false}>
-      <div className="flex flex-1 flex-col justify-center overflow-hidden pt-6">
-        <div className="flex flex-col items-center">
+    <Shell tone="night" header={false}>
+      <div className="grid-lines flex flex-1 flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col items-center justify-center bg-silver pt-6 text-ink">
           <h1><Logo className="h-28 w-28 lg:h-[clamp(6rem,14svh,11rem)] lg:w-[clamp(6rem,14svh,11rem)]" /><span className="sr-only">SK Creation, books by Dr. SK</span></h1>
           <Link href="/portfolio" className="button mt-4 bg-ink text-white hover:bg-amber hover:text-ink">Portfolio</Link>
         </div>

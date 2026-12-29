@@ -98,7 +98,7 @@ a:focus-visible > .book-stage > .book:not(.shelf *) {
   scrollbar-width: none;
   cursor: grab;
   user-select: none;
-  background: linear-gradient(#12151b, #12151b) bottom / 100% 5px no-repeat;
+  background: #ccd3da;
 }
 .shelf::-webkit-scrollbar {
   display: none;
@@ -107,7 +107,6 @@ a:focus-visible > .book-stage > .book:not(.shelf *) {
   display: flex;
   flex: 0 0 var(--cell);
   justify-content: center;
-  padding-bottom: 5px;
   scroll-snap-align: center;
 }
 .shelf .book {

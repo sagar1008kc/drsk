@@ -75,7 +75,7 @@ export default function Shelf({ books }: { books: Item[] }) {
   /** A book at the side comes to the middle first. The one in the middle opens Amazon. */
   const click = (e: MouseEvent, i: number) => { if (drag.current?.moved || i !== now) { e.preventDefault(); if (!drag.current?.moved) go(i); } };
 
-  const arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink transition-colors hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-25';
+  const arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-white transition-colors hover:border-amber hover:bg-amber hover:text-ink disabled:pointer-events-none disabled:opacity-25';
   return (
     <section aria-label="Books by Dr. SK" className="flex flex-col">
       <ul ref={track} onScroll={pose} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} className="shelf">
@@ -94,21 +94,21 @@ export default function Shelf({ books }: { books: Item[] }) {
           </li>
         ))}
       </ul>
-      <div className="page mt-6 flex items-center justify-center gap-4 sm:gap-8">
+      <div className="page flex items-center pt-7 justify-center gap-4 sm:gap-8">
         <button type="button" onClick={() => go(now - 1)} disabled={now === 0} aria-label="Previous book" className={`${arrow} max-sm:hidden`}><ArrowLeft className="h-5 w-5" aria-hidden /></button>
         <div className="grid w-full max-w-4xl text-center" aria-live="polite">
           {books.map((b, i) => (
             <div key={b.title} aria-hidden={i !== now} className={`col-start-1 row-start-1 transition-opacity duration-300 motion-reduce:transition-none ${i === now ? '' : 'invisible opacity-0'}`}>
               <h2 className="text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] sm:text-4xl">{b.hook}</h2>
-              <p className="mx-auto mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">{b.why}</p>
-              <a href={b.href} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-12 items-center gap-1.5 font-semibold underline underline-offset-4 hover:decoration-2">Read it on Amazon<ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+              <p className="mx-auto mt-3 max-w-2xl text-pretty text-base leading-relaxed text-night-soft sm:text-lg">{b.why}</p>
+              <a href={b.href} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-12 items-center gap-1.5 font-semibold text-amber underline underline-offset-4 hover:decoration-2">Read it on Amazon<ArrowUpRight className="h-4 w-4" aria-hidden /></a>
             </div>
           ))}
         </div>
         <button type="button" onClick={() => go(now + 1)} disabled={now === books.length - 1} aria-label="Next book" className={`${arrow} max-sm:hidden`}><ArrowRight className="h-5 w-5" aria-hidden /></button>
       </div>
       <div className="flex justify-center sm:hidden">
-        {books.map((b, i) => <button key={b.title} type="button" onClick={() => go(i)} aria-label={b.title} aria-current={i === now} className="grid h-11 w-11 place-items-center"><span className={`h-1.5 transition-all motion-reduce:transition-none ${i === now ? 'w-8 bg-ink' : 'w-4 bg-ink/35'}`} /></button>)}
+        {books.map((b, i) => <button key={b.title} type="button" onClick={() => go(i)} aria-label={b.title} aria-current={i === now} className="grid h-11 w-11 place-items-center"><span className={`h-1.5 transition-all motion-reduce:transition-none ${i === now ? 'w-8 bg-amber' : 'w-4 bg-white/40'}`} /></button>)}
       </div>
     </section>
   );
