@@ -22,6 +22,12 @@
   .button {
     @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 text-lg font-semibold transition-colors;
   }
+  /* Light gray with small squares, below the portrait. */
+  .squares {
+    @apply bg-fog;
+    background-image: linear-gradient(rgb(18 21 27 / 0.055) 1px, transparent 1px), linear-gradient(90deg, rgb(18 21 27 / 0.055) 1px, transparent 1px);
+    background-size: 1.25rem 1.25rem;
+  }
 }
 
 /* Text and spacing grow with a very large screen. */
@@ -205,6 +211,9 @@ summary::-webkit-details-marker {
 }
 
 @media print {
+  .squares {
+    background: none;
+  }
   .no-print {
     display: none !important;
   }

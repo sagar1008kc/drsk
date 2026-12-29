@@ -2,7 +2,7 @@ export const PERSON = {
   name: 'Dr. SK',
   title: 'Sr. AI Forward Deployed Engineer',
   summary:
-    'I build production AI for large companies: agents, RAG pipelines and the integrations that connect them to real systems. 7+ years in software engineering and AI, with a doctorate in information systems.',
+    'I build AI agents, RAG pipelines and the integrations that connect them to real systems. Software engineer since 2019, with a Doctor of Business Administration in information systems.',
 };
 
 export type Job = { role: string; org: string; place: string; dates: string };

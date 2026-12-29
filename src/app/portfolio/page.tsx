@@ -16,20 +16,20 @@ export const metadata = createPageMetadata({ path: '/portfolio', title: `${PERSO
 
 const out = { target: '_blank', rel: 'noopener' } as const;
 
-/** One line of the list. It opens in place, and each one is a small site of its own. */
-function Section({ id, title, line, look, children }: { id: string; title: string; line: string; look: string; children: ReactNode }) {
+/** One line of the list. It opens in place. */
+function Section({ id, title, line, print = true, children }: { id: string; title: string; line: string; print?: boolean; children: ReactNode }) {
   return (
-    <details id={id} name="portfolio" className={`section group border-t border-night-line ${look}`}>
-      <summary className="cursor-pointer list-none hover:bg-amber hover:text-ink focus-visible:-outline-offset-4 group-open:sticky group-open:top-0 group-open:z-10 group-open:bg-inherit group-open:hover:bg-amber print:static">
+    <details id={id} name="portfolio" className={`section group border-b border-fog-line ${print ? 'prints' : 'no-print'}`}>
+      <summary className="cursor-pointer list-none hover:bg-ink hover:text-white focus-visible:-outline-offset-4 group-open:sticky group-open:top-0 group-open:z-10 group-open:border-b group-open:border-fog-line group-open:bg-fog group-open:hover:bg-ink print:static">
         <span className="page flex min-h-20 items-center gap-x-8 py-4 sm:min-h-24">
           <span className="grid min-w-0 flex-1 gap-x-8 gap-y-1 lg:grid-cols-[minmax(22rem,0.8fr)_1fr] lg:items-baseline">
             <h2 className="text-2xl font-bold leading-tight tracking-[-0.035em] sm:text-5xl">{title}</h2>
-            <span className="text-base leading-snug opacity-80 sm:text-lg 2xl:text-xl">{line}</span>
+            <span className="text-balance text-base leading-snug opacity-80 sm:text-lg 2xl:text-xl">{line}</span>
           </span>
           <Plus className="no-print h-8 w-8 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" strokeWidth={1.5} aria-hidden />
         </span>
       </summary>
-      <div className="page pb-16 pt-4 sm:pb-24 sm:pt-10">{children}</div>
+      <div className="page pb-16 pt-6 sm:pb-24 sm:pt-12">{children}</div>
     </details>
   );
 }
@@ -46,12 +46,12 @@ const Jobs = ({ jobs, large }: { jobs: typeof JOBS; large?: boolean }) => (
         <li key={j.role + j.dates} className={`grid gap-x-10 gap-y-3 lg:grid-cols-2 lg:items-center ${large ? 'py-5 sm:py-6' : 'py-3'}`}>
           <div>
             <h3 className={large ? 'text-2xl font-bold leading-tight tracking-tight sm:text-3xl' : 'text-lg font-semibold sm:text-xl'}>{j.role}</h3>
-            <p className={`mt-1 text-night-soft ${large ? 'text-lg' : 'text-base'}`}>{j.org} · {j.place}</p>
-            <p className="mt-1 text-[0.875rem] text-night-soft">{j.dates}</p>
+            <p className={`mt-1 text-ink-soft ${large ? 'text-lg' : 'text-base'}`}>{j.org} · {j.place}</p>
+            <p className="mt-1 text-[0.875rem] text-ink-soft">{j.dates}</p>
           </div>
-          <div className="relative h-4 bg-night-up print:hidden" aria-hidden>
-            {YEARS.map((y) => <span key={y} className="absolute inset-y-0 w-px bg-night-line" style={{ left: at(y) }} />)}
-            <span className={`absolute inset-y-0 min-w-2 ${large ? 'bg-amber' : 'bg-[#7f8996]'}`} style={{ left: `min(${bar.left}%, 100% - 0.5rem)`, width: `${bar.width}%` }} />
+          <div className="relative h-4 bg-fog-line/70 print:hidden" aria-hidden>
+            {YEARS.map((y) => <span key={y} className="absolute inset-y-0 w-px bg-white" style={{ left: at(y) }} />)}
+            <span className={`absolute inset-y-0 min-w-2 ${large ? 'bg-rust' : 'bg-[#7f8996]'}`} style={{ left: `min(${bar.left}%, 100% - 0.5rem)`, width: `${bar.width}%` }} />
           </div>
         </li>
       );
@@ -87,15 +87,16 @@ export default function PortfolioPage() {
         </section>
       </div>
 
+      <div className="squares flex-1 text-ink">
       <Sections>
-        <Section id="experience" title="Experience" line="Production AI and software since 2019, now Sr. AI Engineer" look="prints bg-night">
-          <div className="relative mb-2 ml-[calc(50%+1.25rem)] h-6 text-[0.875rem] text-night-soft max-lg:hidden print:hidden" aria-hidden>{YEARS.map((y) => <span key={y} className="absolute" style={{ left: at(y) }}>{y}</span>)}</div>
+        <Section id="experience" title="Experience" line="Software engineering career since 2019">
+          <div className="relative mb-2 ml-[calc(50%+1.25rem)] h-6 text-[0.875rem] text-ink-soft max-lg:hidden print:hidden" aria-hidden>{YEARS.map((y) => <span key={y} className="absolute" style={{ left: at(y) }}>{y}</span>)}</div>
           <Jobs jobs={JOBS} large />
-          <div className="mb-3 mt-10 border-t border-night-line pt-8"><h3 className="text-xl font-bold tracking-tight sm:text-2xl">Earlier</h3><p className="mt-1 text-base text-night-soft sm:text-lg">{EARLIER_NOTE}</p></div>
+          <div className="mb-3 mt-10 border-t border-fog-line pt-8"><h3 className="text-xl font-bold tracking-tight sm:text-2xl">Earlier</h3><p className="mt-1 text-base text-ink-soft sm:text-lg">{EARLIER_NOTE}</p></div>
           <Jobs jobs={EARLIER} />
         </Section>
 
-        <Section id="projects" title="Projects" line="Three live products, and the code behind them" look="prints open:bg-paper open:text-ink">
+        <Section id="projects" title="Projects" line="Three live products, and the code behind them">
           <ul>
             {PRODUCTS.map((p) => (
               <li key={p.name}>
@@ -107,7 +108,7 @@ export default function PortfolioPage() {
               </li>
             ))}
           </ul>
-          <h3 className="mt-10 border-t border-silver-deep pt-8 text-xl font-bold tracking-tight sm:text-2xl">Code on GitHub</h3>
+          <h3 className="mt-10 border-t border-fog-line pt-8 text-xl font-bold tracking-tight sm:text-2xl">Code on GitHub</h3>
           <ul className="mt-2 grid gap-x-10 md:grid-cols-2">
             {CODE.map((c) => (
               <li key={c.name}>
@@ -117,18 +118,18 @@ export default function PortfolioPage() {
           </ul>
         </Section>
 
-        <Section id="skills" title="Skills" line="Agents, RAG and MCP on Azure, Google Cloud and open source" look="prints bg-night">
+        <Section id="skills" title="Skills" line="Agents, RAG and MCP on Azure, Google Cloud and open source">
           <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
             {SKILLS.map(([group, items]) => (
               <div key={group}>
-                <dt className="text-lg text-night-soft">{group}</dt>
-                <dd className="mt-2.5 flex flex-wrap gap-2">{items.map((s) => <span key={s} className="border border-night-line bg-night px-3 py-1.5 text-[0.9375rem] font-medium sm:text-base">{s}</span>)}</dd>
+                <dt className="text-lg text-ink-soft">{group}</dt>
+                <dd className="mt-2.5 flex flex-wrap gap-2">{items.map((s) => <span key={s} className="border border-fog-line bg-white px-3 py-1.5 text-[0.9375rem] font-medium sm:text-base">{s}</span>)}</dd>
               </div>
             ))}
           </dl>
         </Section>
 
-        <Section id="education" title="Education" line="Doctorate in information systems, with a background in mathematics" look="prints open:bg-white open:text-ink">
+        <Section id="education" title="Education" line="Doctorate in business administration, with a background in mathematics">
           <ul className="mx-auto max-w-4xl text-center">
             {DEGREES.map((d, i) => (
               <li key={d.degree} className={i ? 'mt-10 sm:mt-14' : ''}>
@@ -140,7 +141,7 @@ export default function PortfolioPage() {
           </ul>
         </Section>
 
-        <Section id="certifications" title="Certifications" line="AI, cloud and security, eight in total" look="prints open:bg-amber open:text-ink">
+        <Section id="certifications" title="Certifications" line="AI, cloud and security, eight in total">
           <ul className="grid gap-2 [@media(min-width:22rem)_and_(max-width:1023px)]:grid-cols-2 sm:gap-3 lg:grid-cols-4">
             {CERTIFICATES.map((c) => {
               const inside = (
@@ -151,24 +152,24 @@ export default function PortfolioPage() {
                   {c.href ? <span className="mt-2 inline-flex items-center gap-1 font-semibold underline underline-offset-4">Verify<ArrowUpRight className="h-4 w-4" aria-hidden /></span> : null}
                 </>
               );
-              const card = 'flex h-full flex-col bg-white p-4 sm:p-6';
-              return <li key={c.name}>{c.href ? <a href={c.href} {...out} className={`${card} hover:ring-4 hover:ring-ink`}>{inside}</a> : <div className={card}>{inside}</div>}</li>;
+              const card = 'flex h-full flex-col border border-fog-line bg-white p-4 sm:p-6';
+              return <li key={c.name}>{c.href ? <a href={c.href} {...out} className={`${card} hover:border-ink`}>{inside}</a> : <div className={card}>{inside}</div>}</li>;
             })}
           </ul>
         </Section>
 
-        <Section id="contact" title="Contact" line="A role, a project or a book" look="no-print bg-night">
+        <Section id="contact" title="Contact" line="A role, a project or a book" print={false}>
           <div className="grid gap-x-16 gap-y-10 lg:grid-cols-2">
             <div>
-              <p className="max-w-xl text-lg leading-relaxed text-night-soft sm:text-xl">You usually get a reply within one or two business days.</p>
-              <a href={`mailto:${EMAIL}`} className="mt-2 inline-flex min-h-12 items-center text-xl font-semibold text-amber underline underline-offset-8 sm:text-2xl">{EMAIL}</a>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-night-soft"><strong className="font-semibold text-white">Privacy:</strong> your name, email and message are used to answer you, and your IP address to stop spam. Our hosting and email services process them for us. To see or delete your data, write to the address above. SK Creation is part of SMIND BUSINESS LLC.</p>
+              <p className="max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">You usually get a reply within one or two business days.</p>
+              <a href={`mailto:${EMAIL}`} className="mt-2 inline-flex min-h-12 items-center text-xl font-semibold text-rust underline underline-offset-8 sm:text-2xl">{EMAIL}</a>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft"><strong className="font-semibold text-ink">Privacy:</strong> your name, email and message are used to answer you, and your IP address to stop spam. Our hosting and email services process them for us. To see or delete your data, write to the address above. SK Creation is part of SMIND BUSINESS LLC.</p>
             </div>
             <ContactForm />
           </div>
         </Section>
       </Sections>
-      <div className="border-t border-night-line" />
+      </div>
     </Shell>
   );
 }
