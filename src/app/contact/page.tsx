@@ -1,20 +1,28 @@
+import Link from 'next/link';
 import ContactForm from '@/component/ContactForm';
+import Shell from '@/component/Shell';
 import { EMAIL } from '@/lib/links';
 import { createPageMetadata } from '@/lib/site-url';
 
-export const metadata = createPageMetadata({ path: '/contact', title: 'Contact', description: 'Write to SK Creation about a product, a project or a role.' });
+export const viewport = { themeColor: '#0f1217' };
+export const metadata = createPageMetadata({ path: '/contact', title: 'Contact', description: 'Write to Dr. SK about a role, a project or a book.' });
 
 export default function ContactPage() {
   return (
-    <div className="grid min-h-full lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
-      <section className="bg-field text-white">
-        <div className="page py-12 sm:py-16 lg:ml-auto lg:mr-0 lg:max-w-[44rem] lg:py-24 lg:pr-16">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Write to us</h1>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-white/90 sm:mt-6 sm:text-xl">About a product, a project or a role. We usually reply within one or two business days.</p>
-          <a href={`mailto:${EMAIL}`} className="mt-5 inline-flex min-h-12 items-center text-lg font-semibold underline underline-offset-8 sm:text-xl">{EMAIL}</a>
+    <Shell tone="night">
+      <div className="grid-lines flex-1">
+        <div className="page grid gap-x-16 gap-y-10 py-10 sm:py-16 lg:grid-cols-2 lg:py-24">
+          <section>
+            <h1 className="font-mono text-[2.5rem] font-extrabold leading-none tracking-[-0.05em] sm:text-7xl">Contact</h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-night-soft sm:mt-7 sm:text-xl">Write about a role, a project or a book. You usually get a reply within one or two business days.</p>
+            <a href={`mailto:${EMAIL}`} className="mt-4 inline-flex min-h-12 items-center text-lg font-semibold text-amber underline underline-offset-8 sm:text-xl">{EMAIL}</a>
+          </section>
+          <div>
+            <ContactForm />
+            <p className="mt-6 text-base text-night-soft">How your data is used: <Link href="/privacy" className="underline underline-offset-4 hover:text-amber">Privacy</Link></p>
+          </div>
         </div>
-      </section>
-      <div className="page py-10 sm:py-16 lg:mx-0 lg:max-w-[44rem] lg:py-24 lg:pl-16"><ContactForm /></div>
-    </div>
+      </div>
+    </Shell>
   );
 }

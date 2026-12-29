@@ -4,8 +4,8 @@ Website of SK Creation, an independent software studio: [skcreation.org](https:/
 
 | Page | What it is |
 |---|---|
-| `/` | The studio and its products |
-| `/portfolio` | Dr. SK: experience, projects, skills, education, certifications and books. Each section opens and closes, has its own link (`/portfolio#experience`), and all of them are printed |
+| `/` | Logo, way to the portfolio, and four books to swipe through |
+| `/portfolio` | Dr. SK, terminal style: experience, projects, skills, education, certifications and books. Each section opens and closes, has its own link (`/portfolio#experience`), and all of them are printed. The prompt looks up skills and compares job descriptions in the browser, nothing is sent |
 | `/contact` | Contact form, sent by email |
 | `/privacy`, `/terms`, `/disclaimer` | Legal texts |
 
@@ -13,8 +13,9 @@ Old addresses redirect to these pages, see `next.config.js`.
 
 ## Change the content
 
-- Products: `src/lib/products.ts`
-- Portfolio: `src/lib/portfolio.ts`
+- Books, with hook and reason to read: `BOOKS` in `src/lib/portfolio.ts`
+- Portfolio: `src/lib/portfolio.ts`, its products: `src/lib/products.ts`
+- Prompt, other words for a skill: `src/lib/ask.ts`
 - Social and email links: `src/lib/links.ts`
 - Colors and font: `tailwind.config.ts`
 

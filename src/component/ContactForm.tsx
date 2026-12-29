@@ -5,7 +5,7 @@ import { isEmail } from '@/lib/email';
 
 const EMPTY = { name: '', email: '', message: '', company: '' };
 const LIMIT = 1000;
-const field = 'mt-1.5 block w-full rounded-xl border border-ink-soft/60 bg-white px-4 text-base text-ink focus:border-field focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-field';
+const field = 'mt-1.5 block w-full border border-[#6d7785] bg-night-up px-4 text-base text-white focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-amber';
 
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY);
@@ -38,10 +38,10 @@ export default function ContactForm() {
 
   if (state === 'sent') {
     return (
-      <div role="status" className="rounded-2xl bg-paper-dim p-6 sm:p-10">
+      <div role="status" className="border border-night-line bg-night-up p-6 sm:p-10">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Message sent</h2>
-        <p className="mt-3 text-lg leading-relaxed text-ink-soft">Thank you. We usually reply within one or two business days.</p>
-        <button type="button" onClick={() => setState('idle')} className="button mt-6 ring-1 ring-inset ring-ink hover:bg-white">Write another message</button>
+        <p className="mt-3 text-lg leading-relaxed text-night-soft">Thank you. We usually reply within one or two business days.</p>
+        <button type="button" onClick={() => setState('idle')} className="button mt-6 ring-1 ring-inset ring-white/60 hover:text-amber">Write another message</button>
       </div>
     );
   }
@@ -52,12 +52,12 @@ export default function ContactForm() {
       <label className="block font-semibold">
         Message
         <textarea name="message" rows={6} maxLength={LIMIT} value={form.message} onChange={change} className={`${field} resize-y py-3 font-normal leading-relaxed`} />
-        {form.message.length >= 800 ? <span className="mt-1 block text-right text-[0.9375rem] font-normal text-ink-soft">{form.message.length} of {LIMIT}</span> : null}
+        {form.message.length >= 800 ? <span className="mt-1 block text-right text-[0.9375rem] font-normal text-night-soft">{form.message.length} of {LIMIT}</span> : null}
       </label>
       {/* Hidden from people. The server drops messages that fill it in. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden"><label>Company<input name="company" tabIndex={-1} autoComplete="off" value={form.company} onChange={change} /></label></div>
-      {error ? <p role="alert" className="rounded-xl border border-red-700 bg-red-50 px-4 py-3 text-red-900">{error}</p> : null}
-      <button type="submit" disabled={state === 'sending'} className="button w-full bg-field text-white hover:bg-field-deep disabled:opacity-70 sm:w-fit">{state === 'sending' ? 'Sending…' : 'Send message'}</button>
+      {error ? <p role="alert" className="border border-[#ff8f7a] px-4 py-3 text-[#ffb3a3]">{error}</p> : null}
+      <button type="submit" disabled={state === 'sending'} className="button w-full bg-amber text-ink hover:bg-white disabled:opacity-70 sm:w-fit">{state === 'sending' ? 'Sending…' : 'Send message'}</button>
     </form>
   );
 }

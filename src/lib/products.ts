@@ -1,6 +1,6 @@
 export type Product = { name: string; host: string; href: string; before: string; after: string; what: string };
 
-/** The live products, for the home page and the portfolio. */
+/** The live products, for the portfolio. */
 export const PRODUCTS: Product[] = [
   {
     name: 'Pilot My Career',

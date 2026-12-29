@@ -4,11 +4,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply antialiased;
   }
   :focus-visible {
     outline: 2px solid currentColor;
@@ -21,45 +20,117 @@
     @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
   }
   .button {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 font-mono text-[0.9375rem] font-semibold transition-colors;
+  }
+  /* The gray lines behind the terminal. */
+  .grid-lines {
+    background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
   }
 }
 
-/* Home: loose marks fall into rows, and one row stands out. */
-@keyframes settle {
-  from {
-    transform: translate(var(--x), var(--y)) rotate(var(--r));
-  }
+/* A book on the shelf. It stands at an angle and turns to face you. */
+.book-stage {
+  perspective: 70rem;
+  perspective-origin: 50% 100%;
 }
-@keyframes stand-out {
-  to {
-    fill-opacity: 1;
-  }
+.book {
+  --depth: calc(var(--book) * 0.13);
+  position: relative;
+  width: var(--book);
+  aspect-ratio: 5 / 8;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--turn, 27deg)) scale(var(--size, 1));
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.mark {
-  transform-box: fill-box;
-  transform-origin: center;
+.book-front,
+.book-pages,
+.book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
 }
-.mark-chosen {
-  fill-opacity: 1;
+.book-front {
+  inset-inline: 0;
+  transform: translateZ(calc(var(--depth) / 2));
 }
-@media (prefers-reduced-motion: no-preference) {
-  .mark {
-    animation: settle 1.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards;
-  }
-  .mark-chosen {
-    fill-opacity: 0.3;
-    animation:
-      settle 1.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards,
-      stand-out 0.5s ease-out 2.1s forwards;
-  }
+.book-spine {
+  left: calc(var(--depth) / -2);
+  width: var(--depth);
+  transform: rotateY(-90deg);
+  writing-mode: vertical-rl;
+}
+.book-pages {
+  right: calc(var(--depth) / -2);
+  width: var(--depth);
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #f4f1ea 0 2px, #cfcabf 2px 3px);
+}
+.book-shadow {
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  width: 118%;
+  height: 7%;
+  transform: translateZ(-1px) skewX(-55deg);
+  transform-origin: bottom;
+  background: linear-gradient(to top, rgb(18 21 27 / 0.5), rgb(18 21 27 / 0));
+  filter: blur(6px);
+}
+a:hover > .book-stage > .book:not(.shelf *),
+a:focus-visible > .book-stage > .book:not(.shelf *) {
+  transform: rotateY(0deg) scale(1.04);
 }
 
-/* Portfolio: sections that open in place. */
+/* The shelf on the start page. Swipes on touch, and stops with a book in the middle. */
+.shelf {
+  --book: min(44vw, 23svh, 20rem);
+  --cell: calc(var(--book) * 1.12);
+  display: flex;
+  padding: 1.75rem calc(50% - var(--cell) / 2) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  background: linear-gradient(#12151b, #12151b) bottom / 100% 5px no-repeat;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+.shelf > li {
+  display: flex;
+  flex: 0 0 var(--cell);
+  justify-content: center;
+  padding-bottom: 5px;
+  scroll-snap-align: center;
+}
+.shelf .book {
+  transition: none;
+}
+
+/* Sections that open in place. */
 summary::-webkit-details-marker {
   display: none;
 }
+[data-term][data-hit] {
+  background: #ffb84d;
+  color: #12151b;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* The portrait is written from the top, line by line. */
+  .portrait {
+    animation: write 1.2s steps(77) 0.1s backwards;
+  }
+  .trace > * {
+    animation: line 0.01s linear calc(var(--i) * 0.16s) backwards;
+  }
   @supports (interpolate-size: allow-keywords) {
     .section {
       interpolate-size: allow-keywords;
@@ -76,9 +147,17 @@ summary::-webkit-details-marker {
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@keyframes write {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes line {
+  from {
+    opacity: 0;
   }
 }
 
@@ -86,8 +165,11 @@ summary::-webkit-details-marker {
   .no-print {
     display: none !important;
   }
-  .section {
-    break-inside: auto;
+  .prints,
+  .prints * {
+    background: transparent !important;
+    color: #12151b !important;
+    border-color: #aab4be !important;
   }
   .section::details-content {
     block-size: auto !important;

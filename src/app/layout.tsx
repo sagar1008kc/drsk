@@ -1,17 +1,15 @@
-import type { Metadata, Viewport } from 'next';
-import { Schibsted_Grotesk } from 'next/font/google';
+import type { Metadata } from 'next';
+import { Martian_Mono, Schibsted_Grotesk } from 'next/font/google';
 import './globals.css';
-import Footer from '@/component/Footer';
-import Header from '@/component/Header';
 import { AMAZON, GITHUB, LINKEDIN, MEDIUM, TIKTOK, YOUTUBE } from '@/lib/links';
 import { SITE_URL } from '@/lib/site-url';
 
 const sans = Schibsted_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+const mono = Martian_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-mono', axes: ['wdth'] });
 
 const title = 'SK Creation';
-const description = 'An independent studio that builds software for clear decisions. Founded by Dr. SK, AI engineer and author.';
+const description = 'Books and portfolio of Dr. SK, AI engineer and author.';
 
-export const viewport: Viewport = { themeColor: '#054c4d' };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: { icon: [{ url: '/logo.png', type: 'image/png' }], shortcut: '/logo.png', apple: '/logo.png' },
@@ -32,12 +30,9 @@ const schema = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={sans.variable}>
-      <body className="flex min-h-dvh flex-col font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">Skip to content</a>
-        <Header />
-        <main id="main" className="flex-1">{children}</main>
-        <Footer />
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="font-sans">
+        {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </body>
     </html>
