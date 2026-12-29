@@ -39,14 +39,12 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          {/* A line across the page with the way to the book site in its middle. */}
-          <a href={BOOK_SITE} target="_blank" rel="noopener" className="group mt-7 flex min-h-12 items-center gap-3 sm:mt-11 sm:gap-6">
-            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-ink/50 transition-colors group-hover:to-rust" aria-hidden />
-            <span className="h-2 w-2 shrink-0 rounded-full bg-rust" aria-hidden />
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xl font-bold tracking-[-0.03em] transition-colors group-hover:text-rust sm:gap-2.5 sm:text-3xl">Read here as well<ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none sm:h-7 sm:w-7" aria-hidden /><span className="sr-only">on the book site</span></span>
-            <span className="h-2 w-2 shrink-0 rounded-full bg-rust" aria-hidden />
-            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-ink/50 transition-colors group-hover:to-rust" aria-hidden />
-          </a>
+          {/* A line across the page with the button to the book site in its middle. */}
+          <div className="mt-8 flex items-center gap-3 sm:mt-12 sm:gap-6">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-ink/50" aria-hidden />
+            <a href={BOOK_SITE} target="_blank" rel="noopener" className="button group whitespace-nowrap rounded-full bg-rust text-white hover:bg-ink sm:min-h-14 sm:px-8 sm:text-xl">Read here as well<ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden /><span className="sr-only">on the book site</span></a>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-ink/50" aria-hidden />
+          </div>
         </div>
       </section>
     </Shell>

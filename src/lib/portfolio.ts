@@ -1,6 +1,6 @@
 export const PERSON = {
   name: 'Dr. SK',
-  title: 'Sr. AI Forward Deployed Engineer',
+  title: 'Sr. AI Engineer',
   summary:
     'I build AI agents, RAG pipelines and the integrations that connect them to real systems. Software engineer since 2019, with a Doctor of Business Administration in information systems.',
 };

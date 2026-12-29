@@ -12,7 +12,7 @@ import { PRODUCTS } from '@/lib/products';
 import { createPageMetadata } from '@/lib/site-url';
 
 export const viewport = { themeColor: '#0f1217' };
-export const metadata = createPageMetadata({ path: '/portfolio', title: `${PERSON.name}, ${PERSON.title}`, description: PERSON.summary });
+export const metadata = createPageMetadata({ path: '/portfolio', title: `${PERSON.name}, ${PERSON.title}`, description: PERSON.summary, ogImage: '/share-portfolio.png' });
 
 const out = { target: '_blank', rel: 'noopener' } as const;
 
