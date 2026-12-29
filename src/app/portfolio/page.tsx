@@ -56,7 +56,7 @@ export default function PortfolioPage() {
         </div>
         <div className="relative">
           <div className="relative aspect-[5/4] w-full overflow-hidden md:hidden print:hidden">
-            <Image src="/drsk.png" alt={`${PERSON.name}, in a dark suit`} fill priority sizes="100vw" className="object-cover object-[52%_0%] [mask-image:linear-gradient(to_bottom,black_72%,transparent)]" />
+            <Image src="/drsk.png" alt={`${PERSON.name}, in a dark suit`} fill priority sizes="100vw" className="object-cover object-[52%_0%] [mask-image:linear-gradient(to_bottom,black_60%,transparent_92%)]" />
           </div>
           <div className="page pb-10 max-md:-mt-6 md:py-20 lg:py-24">
             <div className="md:max-w-[52%] lg:max-w-[46%] print:max-w-none">
@@ -131,7 +131,7 @@ export default function PortfolioPage() {
         </Section>
 
         <Section id="certifications" title="Certifications" line="AI, cloud and security, eight in total" look="open:bg-paper-dim">
-          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <ul className="grid gap-3 [@media(min-width:22rem)]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {CERTIFICATES.map((c) => {
               const inside = (
                 <>
