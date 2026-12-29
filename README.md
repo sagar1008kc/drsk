@@ -4,7 +4,7 @@ Website of SK Creation, an independent software studio: [skcreation.org](https:/
 
 | Page | What it is |
 |---|---|
-| `/` | Logo, way to the portfolio, and four books, each with its link to Amazon |
+| `/` | Motto and four books, each with its link to Amazon |
 | `/portfolio` | Dr. SK: experience, projects, skills, education, certifications, and the contact form with its privacy note. Each section opens and closes and has its own link (`/portfolio#experience`). All but the form are printed |
 
 Old addresses redirect to these pages, see `next.config.js`.

@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import { ArrowUpRight, Asterisk } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import BookShape from '@/component/BookShape';
-import Shell, { Logo } from '@/component/Shell';
+import Shell from '@/component/Shell';
 import { BOOKS } from '@/lib/portfolio';
 import { createPageMetadata } from '@/lib/site-url';
 
@@ -13,18 +12,14 @@ export const metadata = {
 
 const caps = 'text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-moss sm:text-[0.9375rem]';
 
-/** The logo, the way to the portfolio, and four books. */
+/** The motto and four books. */
 export default function HomePage() {
   return (
     <Shell page="home">
-      <section className="page flex flex-col items-center pb-10 pt-7 text-center sm:pb-14 sm:pt-10">
-        <div className="orbit">
-          <Logo className="h-full w-full" />
-        </div>
-        <p className={`mt-6 flex items-center gap-2.5 ${caps}`}><span className="h-2 w-2 rounded-full bg-rust" aria-hidden />A space for curious minds</p>
+      <section className="page flex flex-col items-center pb-11 pt-12 text-center sm:pb-16 sm:pt-20">
+        <p className={`flex items-center gap-2.5 ${caps}`}><span className="h-2 w-2 rounded-full bg-rust" aria-hidden />A space for curious minds</p>
         <h1 className="mt-3 whitespace-nowrap text-[clamp(2rem,10.4vw,6.5rem)] font-bold leading-[1.05] tracking-[-0.055em]">Learn. Build. <span className="text-rust">Share.</span></h1>
         <p className="mt-4 max-w-[21rem] text-balance text-base leading-relaxed text-moss sm:mt-5 sm:max-w-2xl sm:text-xl">AI is moving fast. Let’s explore what’s next, one book and one project at a time.</p>
-        <Link href="/portfolio" className="button mt-6 gap-6 rounded-md bg-ink text-white hover:bg-rust">Explore portfolio<Asterisk className="h-6 w-6" aria-hidden /></Link>
       </section>
 
       <section aria-labelledby="books" className="page pb-14 sm:pb-20">
