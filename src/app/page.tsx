@@ -14,9 +14,9 @@ export const metadata = {
 export default function HomePage() {
   return (
     <Shell tone="night" header={false}>
-      <div className="grid-lines flex flex-1 flex-col overflow-hidden">
+      <div className="flex flex-1 flex-col overflow-hidden">
         <div className="flex flex-1 flex-col items-center justify-center bg-silver pt-6 text-ink">
-          <h1><Logo className="h-28 w-28 lg:h-[clamp(6rem,14svh,11rem)] lg:w-[clamp(6rem,14svh,11rem)]" /><span className="sr-only">SK Creation, books by Dr. SK</span></h1>
+          <h1><Logo className="h-24 w-24 sm:h-[clamp(5rem,13svh,11rem)] sm:w-[clamp(5rem,13svh,11rem)]" /><span className="sr-only">SK Creation, books by Dr. SK</span></h1>
           <Link href="/portfolio" className="button mt-4 bg-ink text-white hover:bg-amber hover:text-ink">Portfolio</Link>
         </div>
         <Shelf books={[BOOKS[2], BOOKS[0], BOOKS[1], BOOKS[3]]} />

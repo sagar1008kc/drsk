@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
-const TONES = { silver: 'bg-silver text-ink', night: 'bg-night text-white', paper: 'bg-paper text-ink' };
+const TONES = { silver: 'bg-silver text-ink', night: 'bg-night text-white' };
 
 /** The logo, unchanged, in a circle. */
 export function Logo({ className }: { className: string }) {
@@ -17,14 +17,15 @@ export default function Shell({ tone, header = true, children }: { tone: keyof t
       {header ? (
         <header className="no-print page flex min-h-[4.5rem] items-center justify-between gap-4">
           <Link href="/" aria-label="SK Creation, home" className="rounded-full"><Logo className="h-12 w-12" /></Link>
-          <nav aria-label="Main" className="-mr-3 flex font-mono text-[0.875rem] font-medium">
-            <Link href="/portfolio" className="inline-flex min-h-12 items-center px-3 underline-offset-8 hover:underline">Portfolio</Link>
-            <Link href="/contact" className="inline-flex min-h-12 items-center px-3 underline-offset-8 hover:underline">Contact</Link>
+          <nav aria-label="Main" className="-mr-3 flex text-lg font-medium">
+            <Link href="/" className="inline-flex min-h-12 items-center px-3 underline-offset-8 hover:underline">Books</Link>
+            {/* A plain link: the page listens for the change of the address and opens the section. */}
+            <a href="/portfolio#contact" className="inline-flex min-h-12 items-center px-3 underline-offset-8 hover:underline">Contact</a>
           </nav>
         </header>
       ) : null}
       <main id="main" className="flex flex-1 flex-col">{children}</main>
-      <footer className="no-print page py-5 text-center text-[0.875rem] opacity-80">© {new Date().getFullYear()} SK Creation</footer>
+      <footer className="no-print page py-4 text-center text-[0.875rem] opacity-80">© {new Date().getFullYear()} SK Creation</footer>
     </div>
   );
 }

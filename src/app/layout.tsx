@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import { Martian_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
 import './globals.css';
 import { AMAZON, GITHUB, LINKEDIN, MEDIUM, TIKTOK, YOUTUBE } from '@/lib/links';
 import { SITE_URL } from '@/lib/site-url';
 
 const sans = Schibsted_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
-const mono = Martian_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-mono', axes: ['wdth'] });
 
 const title = 'SK Creation';
 const description = 'Books and portfolio of Dr. SK, AI engineer and author.';
@@ -30,7 +29,7 @@ const schema = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body className="font-sans">
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />

@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-/** Two rooms: a silver one for the books, and a night one for the terminal, lit by amber. */
+/** Two rooms: a silver one for the books, and a night one for the portfolio, lit by amber. */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
@@ -12,8 +12,7 @@ const config: Config = {
         night: { DEFAULT: '#0f1217', up: '#191e26', line: '#313945', soft: '#a9b2be' },
         amber: '#ffb84d',
       },
-      fontFamily: { sans: ['var(--font-sans)', 'system-ui', 'sans-serif'], mono: ['var(--font-mono)', 'ui-monospace', 'monospace'] },
-      maxWidth: { page: '88rem' },
+      fontFamily: { sans: ['var(--font-sans)', 'system-ui', 'sans-serif'] },
     },
   },
   plugins: [],

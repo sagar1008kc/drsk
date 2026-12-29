@@ -13,8 +13,12 @@ const OLD = {
   '/project': '/portfolio#projects',
   '/project/:path*': '/portfolio#projects',
   '/portfolio/:path+': '/portfolio',
-  '/books': '/portfolio#books',
-  '/books/:path*': '/portfolio#books',
+  '/books': '/',
+  '/books/:path*': '/',
+  '/contact': '/portfolio#contact',
+  '/privacy': '/portfolio#contact',
+  '/terms': '/portfolio#contact',
+  '/disclaimer': '/portfolio#contact',
 };
 
 const nextConfig = {

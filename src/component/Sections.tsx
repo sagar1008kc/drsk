@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef } from 'react';
 
 /** Keeps the start of a section in view while it, and the one closing above it, change their height. */
 function follow(details: HTMLDetailsElement, opens: boolean) {
-  const end = Date.now() + 420;
+  const end = Date.now() + 600;
   const step = () => {
     const top = details.getBoundingClientRect().top;
     if (opens ? Math.abs(top) > 1 : top < 0) window.scrollBy({ top, behavior: 'instant' });
