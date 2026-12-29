@@ -1,6 +1,6 @@
 # SK Creation
 
-Website of SK Creation, an independent software studio: [skcreation.org](https://www.skcreation.org)
+Website of SK Creation, books and portfolio of Dr. SK: [skcreation.org](https://www.skcreation.org)
 
 | Page | What it is |
 |---|---|
@@ -39,5 +39,3 @@ The contact form needs one mail service. Set these in Vercel, never in the code.
 | `ZOHO_MAIL_USER`, `ZOHO_MAIL_PASS` | Mail through Zoho |
 | `NOTIFICATION_TO_EMAIL` | Who receives the messages |
 | `NEXT_PUBLIC_SITE_URL` | Address of the site |
-
-`supabase/` holds the database files of the earlier site. The website no longer uses them.
