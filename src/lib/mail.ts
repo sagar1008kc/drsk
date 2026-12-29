@@ -1,10 +1,6 @@
 import nodemailer from 'nodemailer';
 import { Resend } from 'resend';
 import { buildWebsiteQuoteCustomerConfirmationEmail } from '@/lib/emails/contactEmails';
-import {
-  buildHandbookThankYouEmail,
-  buildHandbookSubscribeAdminEmail,
-} from '@/lib/emails/subscribeEmails';
 
 let resendSingleton: Resend | null = null;
 const DEFAULT_NOTIFICATION_EMAIL = 'info@skcreation.org';
@@ -37,20 +33,6 @@ function defaultFromAddress(): string | null {
     process.env.RESEND_FROM_EMAIL ||
     DEFAULT_NOTIFICATION_EMAIL
   );
-}
-
-/** Plain email from "Name <email>" or raw address */
-function extractPlainEmail(fromRaw: string): string {
-  const trimmed = fromRaw.trim();
-  const m = trimmed.match(/<([^>]+)>/);
-  return (m ? m[1] : trimmed).trim();
-}
-
-/** Display name subscribers see: SK Creation <verified-from-address> */
-export function skCreationFromHeader(): string | null {
-  const base = defaultFromAddress();
-  if (!base) return null;
-  return `SK Creation <${extractPlainEmail(base)}>`;
 }
 
 export function getNotificationInboxEmail(): string {
@@ -108,49 +90,6 @@ export async function sendHtmlEmail(opts: {
 
   console.error('[mail] No Zoho SMTP or Resend configured.');
   return false;
-}
-
-function siteOriginForEmails(): string {
-  const vercel = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`.replace(/\/$/, '')
-    : '';
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || vercel || 'https://www.skcreation.org';
-  return raw.replace(/\/$/, '');
-}
-
-export async function sendHandbookThankYouEmail(
-  customerEmail: string
-): Promise<boolean> {
-  const { subject, html } = buildHandbookThankYouEmail({
-    siteOrigin: siteOriginForEmails(),
-  });
-  const from = skCreationFromHeader();
-  return sendHtmlEmail({
-    to: customerEmail,
-    from: from || undefined,
-    replyTo: getNotificationInboxEmail(),
-    subject,
-    html,
-  });
-}
-
-/** Notify inbox when a new row is stored (skips if subscriber address is the same as inbox). */
-export async function sendHandbookSubscribeAdminNotification(
-  subscriberEmail: string
-): Promise<boolean> {
-  const inbox = getNotificationInboxEmail().trim().toLowerCase();
-  const sub = subscriberEmail.trim().toLowerCase();
-  if (sub && inbox && sub === inbox) {
-    return true;
-  }
-  const { subject, html } = buildHandbookSubscribeAdminEmail({
-    subscriberEmail,
-  });
-  return sendHtmlEmail({
-    to: getNotificationInboxEmail(),
-    subject,
-    html,
-  });
 }
 
 export async function sendWebsiteQuoteCustomerConfirmation(input: {

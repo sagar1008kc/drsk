@@ -1,71 +1,41 @@
-# Dr. SK / SK Creation
+# SK Creation
 
-Personal portfolio and knowledge site for **Dr. SK** — bridging **agentic AI engineering** and **mental health awareness**, books, and live digital products.
+Website of SK Creation, books and portfolio of Dr. SK: [skcreation.org](https://www.skcreation.org)
 
-[skcreation.org](https://www.skcreation.org)
+| Page | What it is |
+|---|---|
+| `/` | Motto and four books, each with its link to Amazon |
+| `/portfolio` | Dr. SK: experience, projects, skills, education, certifications, and the contact form with its privacy note. Each section opens and closes and has its own link (`/portfolio#experience`). All but the form are printed |
 
----
+Old addresses redirect to these pages, see `next.config.js`.
 
-## What this site is
+## Change the content
 
-A production Next.js experience that presents Dr. SK’s work across three pillars:
+- Books, each with its hook: `BOOKS` in `src/lib/portfolio.ts`
+- Portfolio: `src/lib/portfolio.ts`, its products: `src/lib/products.ts`
+- Social and email links: `src/lib/links.ts`
+- Colors and font: `tailwind.config.ts`
 
-1. **Agentic AI & system design** — enterprise multi-agent architectures, RAG, guardrails, LLM integration, and interview-ready playbooks  
-2. **Mental health & wellness** — emotional balance, stress clarity, and practical guides for life in an AI-accelerated world  
-3. **Live products & books** — shipped products people can use today, plus published titles on Amazon  
+## Run it
 
----
+```bash
+npm install
+npm run dev
+```
 
-## Portfolio highlights
+Before a release:
 
-### Agentic AI deep-dives
-Interactive architecture and engineering pages covering:
+```bash
+npm run lint && npm run typecheck && npm test && npm run build
+```
 
-- Multi-agent orchestration, HITL, and production guardrails (ASI threat model)  
-- Hybrid RAG pipelines and retrieval strategies  
-- Enterprise LLM application patterns  
-- ADK-style system design interview playbooks  
-- Agentic operations — observability, evaluation, and control planes  
-- **AI Front Door** for [getauctionlist.com](https://getauctionlist.com/) — BFF, LangGraph, policy RAG, auction SQL, allowlisted tools  
+## Settings
 
-### Live products
-- **[Pilot My Career](https://www.pilotmycareer.com/)** — AI career hub for professionals  
-- **[Get Auction List](https://getauctionlist.com/)** — Texas foreclosure & trustee sales research  
-- **[Avianaa](https://www.avianaa.com/)** — kids’ books, games, and family experiences  
+The contact form needs one mail service. Set these in Vercel, never in the code.
 
-### Books
-Published and featured titles spanning:
-
-- **AI Forward Deployed Engineering** — agents, RAG, MCP, A2A, production system design  
-- **AI literacy** — how AI is reshaping work and skills  
-- **Emotional wellness** — balance, overthinking, and clarity under modern stress  
-
----
-
-## Experience themes
-
-| Theme | Focus |
-|--------|--------|
-| **Software & Agentic AI** | 7+ years across engineering and agentic systems |
-| **Mental health** | Awareness, practical wellness resources, and grounded messaging |
-| **Forward-deployed mindset** | Designs that ship — not slideware |
-
----
-
-## Site map (public)
-
-| Area | What you’ll find |
-|------|------------------|
-| `/home` | Landing — mission, agentic workflow, explore |
-| `/resources` | AI engineering, live products, architecture, and books |
-| `/portfolio` | Profile, FDE stack, live projects, career story |
-| `/books` | Book catalog and featured releases |
-| `/services` · `/about` · `/contact` | Services, about, and reach-out |
-
-Deeper AI guides live under `/resources`.
-
----
-
-## Voice of the work
-
-Built to show **clarity under complexity**: production AI that respects safety and grounding, paired with human-centered mental health and learning resources — presented as a cohesive portfolio for Dr. SK and SK Creation.
+| Name | For |
+|---|---|
+| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Mail through Resend |
+| `ZOHO_MAIL_USER`, `ZOHO_MAIL_PASS` | Mail through Zoho |
+| `NOTIFICATION_TO_EMAIL` | Who receives the messages |
+| `NEXT_PUBLIC_SITE_URL` | Address of the site |
