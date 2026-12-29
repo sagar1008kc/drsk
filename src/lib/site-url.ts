@@ -39,7 +39,7 @@ export function createPageMetadata({
   title,
   description,
   openGraphTitle,
-  ogImage = '/drsk.png',
+  ogImage = '/share-books.png',
 }: PageMetadataOptions): Metadata {
   const canonicalPath = pagePath(path);
   const url = absolutePageUrl(path);
@@ -56,6 +56,8 @@ export function createPageMetadata({
       description,
       url,
       type: 'website',
+      siteName: 'SK Creation',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: ogTitle }],
     },
     twitter: {
       card: 'summary_large_image',

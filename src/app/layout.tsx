@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   authors: [{ name: 'Dr. SK' }],
   creator: 'Dr. SK',
   publisher: 'SK Creation',
-  openGraph: { type: 'website', title, description, siteName: 'SK Creation', locale: 'en_US', images: [{ url: '/drsk.png', width: 1536, height: 1024, alt: 'Dr. SK, founder of SK Creation' }] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/drsk.png'] },
+  openGraph: { type: 'website', title, description, siteName: 'SK Creation', locale: 'en_US', images: [{ url: '/share-books.png', width: 1200, height: 630, alt: 'SK Creation: Learn. Build. Share.' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/share-books.png'] },
 };
 
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Person', name: 'Dr. SK', alternateName: ['Dr SK', 'Dr. SK Author'], url: `${SITE_URL}/portfolio`, image: `${SITE_URL}/drsk.png`, jobTitle: 'AI Engineer', sameAs: [...AMAZON, MEDIUM, LINKEDIN, GITHUB, YOUTUBE, TIKTOK] },
+  { '@context': 'https://schema.org', '@type': 'Person', name: 'Dr. SK', alternateName: ['Dr SK', 'Dr. SK Author'], url: `${SITE_URL}/portfolio`, image: `${SITE_URL}/drsk.png`, jobTitle: 'Sr. AI Engineer', sameAs: [...AMAZON, MEDIUM, LINKEDIN, GITHUB, YOUTUBE, TIKTOK] },
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'SK Creation', url: SITE_URL, logo: `${SITE_URL}/logo.png` },
 ];
 

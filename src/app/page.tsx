@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import BookShape from '@/component/BookShape';
 import Shell from '@/component/Shell';
+import { BOOK_SITE } from '@/lib/links';
 import { BOOKS } from '@/lib/portfolio';
 import { createPageMetadata } from '@/lib/site-url';
 
@@ -12,7 +13,7 @@ export const metadata = {
 
 const caps = 'text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-moss sm:text-[0.9375rem]';
 
-/** The motto and four books. */
+/** The motto, four books and the way to the book site. */
 export default function HomePage() {
   return (
     <Shell page="home">
@@ -38,6 +39,12 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          {/* A line across the page with the button to the book site in its middle. */}
+          <div className="mt-8 flex items-center gap-3 sm:mt-12 sm:gap-6">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-ink/50" aria-hidden />
+            <a href={BOOK_SITE} target="_blank" rel="noopener" className="button group whitespace-nowrap rounded-full bg-rust text-white hover:bg-ink sm:min-h-14 sm:px-8 sm:text-xl">Read here as well<ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden /><span className="sr-only">on the book site</span></a>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-ink/50" aria-hidden />
+          </div>
         </div>
       </section>
     </Shell>
