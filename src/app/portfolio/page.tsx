@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import PrintButton from '@/component/PrintButton';
 import Sections from '@/component/Sections';
-import { EMAIL, GITHUB, LINKEDIN, MEDIUM } from '@/lib/links';
+import { BOOK_SITE, EMAIL, GITHUB, LINKEDIN, MEDIUM } from '@/lib/links';
 import { BOOKS, CERTIFICATES, CODE, DEGREES, EARLIER, EARLIER_NOTE, JOBS, PERSON, SKILLS, WELLNESS_BOOK } from '@/lib/portfolio';
 import { PRODUCTS } from '@/lib/products';
 import { createPageMetadata } from '@/lib/site-url';
@@ -158,7 +158,8 @@ export default function PortfolioPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-12 text-lg">Also by Dr. SK: <a href={WELLNESS_BOOK.href} {...out} className="font-semibold underline underline-offset-4">{WELLNESS_BOOK.title}</a>, on inner peace and relationships.</p>
+          <p className="mt-12 text-lg"><a href={BOOK_SITE} {...out} className="font-semibold underline underline-offset-4">Free guides from these books</a></p>
+          <p className="mt-3 text-lg">Also by Dr. SK: <a href={WELLNESS_BOOK.href} {...out} className="font-semibold underline underline-offset-4">{WELLNESS_BOOK.title}</a>, on inner peace and relationships.</p>
         </Section>
       </Sections>
     </>

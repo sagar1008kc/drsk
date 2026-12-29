@@ -1,6 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Marks from '@/component/Marks';
+import { BOOKS } from '@/lib/portfolio';
 import { PRODUCTS } from '@/lib/products';
 import { createPageMetadata } from '@/lib/site-url';
 
@@ -51,11 +53,28 @@ export default function HomePage() {
         </ul>
       </section>
 
+      <section id="books" aria-labelledby="books-title" className="scroll-mt-4 bg-field py-14 text-white sm:py-20 lg:py-24">
+        <div className="page">
+          <h2 id="books-title" className="text-3xl font-bold tracking-tight sm:text-5xl">Books by Dr. SK</h2>
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-9 sm:mt-12 md:grid-cols-4 lg:gap-x-10">
+            {BOOKS.map((b) => (
+              <li key={b.title}>
+                <a href={b.href} target="_blank" rel="noopener" className="group block">
+                  <span className="relative block aspect-[5/8] overflow-hidden rounded-r-md shadow-[0_1rem_2rem_rgba(0,0,0,0.3)] transition-transform group-hover:-translate-y-1.5 motion-reduce:transition-none"><Image src={b.image} alt="" fill sizes="(min-width: 768px) 22vw, 45vw" className="object-cover" /></span>
+                  <h3 className="mt-5 text-lg font-bold leading-tight tracking-tight sm:text-xl">{b.title}</h3>
+                  <span className="mt-1.5 inline-flex items-center gap-1 font-semibold underline underline-offset-4">On Amazon<ArrowUpRight className="h-4 w-4" aria-hidden /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section aria-labelledby="who" className="bg-paper-dim">
         <div className="page grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-2">
           <h2 id="who" className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Small on purpose, built by one engineer.</h2>
           <div className="max-w-xl text-lg leading-relaxed sm:text-xl">
-            <p>SK Creation was founded by Sagar Khatri, known as Dr. SK: AI engineer, author and former teacher. Every product is designed, built and run here.</p>
+            <p>SK Creation was founded by Dr. SK, an AI engineer, author and former teacher. Every product is designed, built and run here.</p>
             <Link href="/portfolio" className="mt-5 inline-flex min-h-12 items-center gap-2 font-semibold text-field underline underline-offset-8 hover:text-field-deep">See the portfolio<ArrowRight className="h-5 w-5" aria-hidden /></Link>
           </div>
         </div>

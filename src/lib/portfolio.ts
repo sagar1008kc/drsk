@@ -1,6 +1,5 @@
 export const PERSON = {
-  name: 'Sagar Khatri',
-  pen: 'Dr. SK',
+  name: 'Dr. SK',
   title: 'Sr. AI Forward Deployed Engineer',
   summary:
     'I build production AI for large companies: agents, RAG pipelines and the integrations that connect them to real systems. 7+ years in software engineering and AI, with a doctorate in information systems.',
@@ -61,4 +60,4 @@ export const BOOKS = [
   { title: 'The AI-Powered Software Engineer', what: 'Work faster with AI, and stay in charge of quality and decisions.', image: '/covers/ai-powered-software-engineer.webp', href: 'https://www.amazon.com/dp/B0F5NSJJBH' },
   { title: 'Cybersecurity Interview Handbook', what: 'Security basics, cloud, detection and AI defenses, explained for interviews.', image: '/covers/cybersecurity-interview-handbook.webp', href: 'https://www.amazon.com/dp/B0F4NS4LK6' },
 ];
-export const WELLNESS_BOOK = { title: 'Emotional Balance', href: 'https://a.co/d/04XV6CYh' };
+export const WELLNESS_BOOK = { title: 'Emotional Balance', href: 'https://www.amazon.com/dp/B0FW3FM8ZY' };

@@ -5,7 +5,7 @@ Website of SK Creation, an independent software studio: [skcreation.org](https:/
 | Page | What it is |
 |---|---|
 | `/` | The studio and its products |
-| `/portfolio` | Sagar Khatri: experience, projects, skills, education, certifications and books. Each section opens and closes, has its own link (`/portfolio#experience`), and all of them are printed |
+| `/portfolio` | Dr. SK: experience, projects, skills, education, certifications and books. Each section opens and closes, has its own link (`/portfolio#experience`), and all of them are printed |
 | `/contact` | Contact form, sent by email |
 | `/privacy`, `/terms`, `/disclaimer` | Legal texts |
 
