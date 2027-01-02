@@ -54,9 +54,20 @@ export const CERTIFICATES: { name: string; by: string; image: string; href?: str
   { name: 'Mental Health First Aid', by: 'National Council for Mental Wellbeing', image: '/MHFA.png' },
 ];
 
-export const BOOKS = [
+/** `short` goes on the spine when the title is too long for it. */
+export type Book = { title: string; short?: string; hook: string; image: string; spine: string; onSpine: string; href: string };
+
+/** AI engineering and security. */
+export const BOOKS: Book[] = [
   { title: 'AI Forward Deployed Engineering', hook: 'The demo works. Now make it work for a real customer.', image: '/covers/ai-forward-deployed-engineering.webp', spine: '#c9dde1', onSpine: '#12151b', href: 'https://www.amazon.com/dp/B0HFDRCFGW' },
   { title: 'Load-Bearing AI Agents', hook: 'Agents are easy to demo. Hard to trust in production.', image: '/covers/load-bearing-ai-agents.webp', spine: '#04070f', onSpine: '#ffffff', href: 'https://www.amazon.com/dp/B0HX4MN6CJ' },
   { title: 'The AI-Powered Software Engineer', hook: 'AI writes the code. You still own it.', image: '/covers/ai-powered-software-engineer.webp', spine: '#e4e7ec', onSpine: '#12151b', href: 'https://www.amazon.com/dp/B0F5NSJJBH' },
   { title: 'Cybersecurity Interview Handbook', hook: 'Know your answer before they ask.', image: '/covers/cybersecurity-interview-handbook.webp', spine: '#0f1a2e', onSpine: '#ffffff', href: 'https://www.amazon.com/dp/B0F4NS4LK6' },
+];
+
+/** Emotions, midlife and self-compassion, below the four books above. */
+export const LIFE_BOOKS: Book[] = [
+  { title: 'Inside Midlife', hook: 'Rarely a crisis. A time of real change you can understand.', image: '/covers/inside-midlife.webp', spine: '#2e3955', onSpine: '#f1eadd', href: 'https://www.amazon.com/dp/B0HWQB29DW' },
+  { title: 'Emotional Balance', hook: 'Pause. Understand what you feel. Then respond.', image: '/covers/emotional-balance.webp', spine: '#0b2326', onSpine: '#e6c684', href: 'https://www.amazon.com/dp/B0FW3FM8ZY' },
+  { title: 'You Can Be Honest With Yourself Without Being Hard on Yourself', short: 'You Can Be Honest With Yourself', hook: 'Stop being your own harshest critic.', image: '/covers/you-can-be-honest-with-yourself.webp', spine: '#d8dccd', onSpine: '#6b4526', href: 'https://www.amazon.com/dp/B0HXHTSNQ4' },
 ];
