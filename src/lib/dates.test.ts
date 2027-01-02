@@ -1,9 +1,14 @@
 import { expect, it } from 'vitest';
-import { span } from './dates';
+import { start } from './dates';
 import { EARLIER, JOBS } from './portfolio';
 
-it('puts every job on the axis', () => {
-  for (const j of [...JOBS, ...EARLIER]) { const s = span(j.dates, new Date('2026-12-29')); expect(s.left, j.role).toBeGreaterThanOrEqual(0); expect(s.width, j.role).toBeGreaterThan(0); expect(s.left + s.width).toBeLessThanOrEqual(100.001); }
-  expect(span('Jan 2008 – Jan 2027')).toEqual({ left: 0, width: 100 });
-  expect(span('Oct 2026 – Present', new Date('2030-01-01')).width).toBeGreaterThan(0);
+it('reads the start of a job', () => {
+  expect(start('Jan 2024 – Oct 2026')).toBe(2024 * 12);
+  expect(start('Oct 2026 – Present')).toBe(2026 * 12 + 9);
+});
+
+it('lists the jobs from the latest to the oldest', () => {
+  const starts = [...JOBS, ...EARLIER].map((j) => start(j.dates));
+  expect(starts.every(Number.isFinite)).toBe(true);
+  expect(starts).toEqual([...starts].sort((a, b) => b - a));
 });

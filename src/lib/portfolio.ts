@@ -6,24 +6,27 @@ export const PERSON = {
 };
 
 export type Job = { role: string; org: string; place: string; dates: string };
+/** Both lists run from the latest start to the oldest. */
 export const JOBS: Job[] = [
   { role: 'Sr. AI Engineer', org: 'Global leading AI software company', place: 'USA, on-site', dates: 'Oct 2026 – Present' },
-  { role: 'Software Engineer', org: 'Fortune Top 25, Fortune Global 50 company', place: 'USA, on-site', dates: 'May 2019 – Oct 2026' },
   { role: 'Founder & Principal AI Engineer', org: 'SK Creation, personal project', place: 'USA, remote', dates: 'Jan 2024 – Oct 2026' },
+  { role: 'Software Engineer', org: 'Fortune Top 25, Fortune Global 50 company', place: 'USA, on-site', dates: 'May 2019 – Oct 2026' },
 ];
 export const EARLIER: Job[] = [
   { role: 'IT Support Specialist', org: 'Experimax', place: 'USA', dates: 'Feb 2016 – Jan 2019' },
+  { role: 'Guest Lecturer', org: 'Gyan Deep College', place: 'Nepal', dates: 'Mar 2012 – Sep 2013' },
   { role: 'Section Officer', org: 'Government of Nepal', place: 'Nepal', dates: 'May 2011 – Jun 2014' },
   { role: 'Lead Trainer and Motivational Speaker', org: 'Self-employed', place: 'Nepal', dates: 'Jul 2009 – May 2014' },
-  { role: 'Guest Lecturer', org: 'Gyan Deep College', place: 'Nepal', dates: 'Mar 2012 – Sep 2013' },
   { role: 'Mathematics Teacher', org: 'Janata Higher Secondary School', place: 'Nepal', dates: 'Aug 2008 – Mar 2011' },
 ];
 export const EARLIER_NOTE = 'Leadership roles in education, including the supervision of 100+ schools in Nepal.';
 
 export const CODE = [
+  { name: 'talenovi-ai-coworker-v1', what: 'Local-first video studio: Claude Code directs, a Python pipeline handles generation, quality checks and budget' },
+  { name: 'rag-pipeline-demo', what: 'RAG course in notebooks: hybrid search, access control, PII redaction and citations' },
   { name: 'sk-beta2.0', what: 'Hybrid RAG on Google Cloud with data loss prevention, Model Armor and adaptive routing' },
   { name: 'pilotmycareer-ai-backend', what: 'Multi-agent backend of Pilot My Career, with FastAPI and LangGraph' },
-  { name: 'get-auction-list-api', what: 'AI assistant of Get Auction List: LangGraph chat, RAG and MCP tools' },
+  { name: 'get-auction-list-api', what: 'AI assistant of Get Auction List, now AuctionPing: LangGraph chat, RAG and MCP tools' },
   { name: 'tech-ocean', what: 'AI learning studio in Streamlit, with a tutor and progress tracking' },
 ];
 
